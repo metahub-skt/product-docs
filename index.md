@@ -14,6 +14,7 @@ Deprecations · Upgrade Notes 순서입니다. 업그레이드 시 조치가 필
 
 | 버전 | 발행일 | 요약 |
 |---|---|---|
+| [0.6.1](releases/v0.6.1.md) | 2026-12-07 | Catalog Gateway·MCP 서버 Service annotation·라벨 설정(클러스터 간 공유 서비스 표시) |
 | [0.6.0](releases/v0.6.0.md) | 2026-12-07 | DataHub v1.8.0 업그레이드 · 권한 데이터를 AuthzManager 로 일원화(조직 기준 동기화 포함) · MCP 서버 v0.8.0(엔터티 변경 이력 도구) · 사용 중단 테이블 목록 후순위 · chart 의 Apache Polaris 1.8.0 정렬 |
 | [0.5.10](releases/v0.5.10.md) | 2026-11-19 | MCP 서버 워커 수 설정 · chart 의 Apache Polaris 1.7.0 정렬·확장 선택 설정 · Polaris 뷰 자동 등록 · 권한 데이터 전담 컴포넌트(선택 설정) · 정책 클라이언트 롤링 배포 중 권한 확인 실패 수정 |
 | [0.5.9](releases/v0.5.9.md) | 2026-11-09 | 정책 엔진 OPAL 0.9.9(브로드캐스트 자동 복구) · 외부 OPA 컨테이너 선택 설정 · MCP 요청 상세 이력 · 등록·업로드 오류 코드 세분화 |
