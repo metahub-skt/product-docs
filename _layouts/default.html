@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 {%- comment -%}
-GitHub Pages cayman 테마의 _layouts/default.html 을 복사해 두 가지만 바꾼 레이아웃 (AIDPHYNIX-329, 2026-10-22 리뷰 반영).
-  1) 상단 타이틀(project-name)에 홈 링크 — 깊이 들어간 페이지에서 제목을 눌러 첫 페이지로 돌아온다.
-  2) 홈이 아닌 페이지 상단에 브레드크럼(홈 › Release Notes › 버전) — 현재 위치와 상위 경로 링크.
+GitHub Pages cayman 테마의 _layouts/default.html 을 바탕으로 한 사이트 전용 레이아웃.
+  1) 상단 바 — 테마의 큰 헤더(page-header) 대신 가로 로고(홈 링크) + 메뉴. 스크롤해도 위에 붙어 있다 (로고 적용, 2026-12-07).
+  2) 상단 바 아래 띠 — 홈은 사이트 소개 한 줄, 그 밖의 페이지는 브레드크럼(홈 › Release Notes › 버전) (AIDPHYNIX-329, 2026-10-22 리뷰 반영).
 원본: https://github.com/pages-themes/cayman/blob/master/_layouts/default.html — 테마가 바뀌면 이 파일도 다시 맞춘다.
-스타일은 assets/css/style.scss 에서 테마를 import 한 뒤 덧붙인다.
+스타일은 assets/css/style.scss 에서 테마를 import 한 뒤 덧붙인다. 로고·파비콘은 assets/images/.
 {%- endcomment -%}
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
@@ -14,41 +14,49 @@ GitHub Pages cayman 테마의 _layouts/default.html 을 복사해 두 가지만 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#157878">
+    <meta name="theme-color" content="#0B5563">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
     {% include head-custom.html %}
   </head>
   <body>
     <a id="skip-to-content" href="#content">Skip to the content.</a>
 
-    <header class="page-header" role="banner">
-      <h1 class="project-name"><a href="{{ '/' | relative_url }}">{{ page.title | default: site.title | default: site.github.repository_name }}</a></h1>
-      <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-      {% if site.github.is_project_page %}
-        <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
-      {% endif %}
-      {% if site.show_downloads %}
-        <a href="{{ site.github.zip_url }}" class="btn">Download .zip</a>
-        <a href="{{ site.github.tar_url }}" class="btn">Download .tar.gz</a>
-      {% endif %}
+    {%- assign is_home = false -%}
+    {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_home = true -%}{%- endif %}
+    <header class="site-bar" role="banner">
+      <div class="site-bar-inner">
+        <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/metahub-logo.png' | relative_url }}" alt="{{ site.title }}" width="143" height="46"></a>
+        {%- comment -%} 지금은 메뉴가 Release Notes 하나라 항상 현재 메뉴로 표시한다. 메뉴가 늘면 page.url 로 분기한다. {%- endcomment %}
+        <nav class="site-nav" aria-label="주 메뉴">
+          <a href="{{ '/#release-notes' | relative_url }}" class="is-current">Release Notes</a>
+          {%- if site.github.is_project_page %}
+          <a href="{{ site.github.repository_url }}">GitHub</a>
+          {%- endif %}
+        </nav>
+      </div>
     </header>
+    <div class="site-band">
+      <div class="site-band-inner">
+        {%- if is_home %}
+        <p class="site-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
+        {%- else %}
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <a href="{{ '/' | relative_url }}" class="breadcrumb-home"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg><span>홈</span></a>
+          {%- if page.url contains '/releases/' %}
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <a href="{{ '/#release-notes' | relative_url }}">Release Notes</a>
+          <span class="breadcrumb-sep" aria-hidden="true">›</span>
+          <span class="breadcrumb-current" aria-current="page">{{ page.url | split: '/' | last | remove: '.html' | remove_first: 'v' }}</span>
+          {%- endif %}
+        </nav>
+        {%- endif %}
+      </div>
+    </div>
 
     <main id="content" class="main-content" role="main">
-      {%- assign is_home = false -%}
-      {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign is_home = true -%}{%- endif -%}
-      {%- unless is_home %}
-      <nav class="breadcrumb" aria-label="현재 위치">
-        <a href="{{ '/' | relative_url }}" class="breadcrumb-home"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg><span>홈</span></a>
-        {%- if page.url contains '/releases/' %}
-        <span class="breadcrumb-sep" aria-hidden="true">›</span>
-        <a href="{{ '/#release-notes' | relative_url }}">Release Notes</a>
-        <span class="breadcrumb-sep" aria-hidden="true">›</span>
-        <span class="breadcrumb-current" aria-current="page">{{ page.url | split: '/' | last | remove: '.html' | remove_first: 'v' }}</span>
-        {%- endif %}
-      </nav>
-      {%- endunless %}
-
       {{ content }}
 
       <footer class="site-footer">
